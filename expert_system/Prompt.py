@@ -13,7 +13,7 @@ class ESPrompt(cmd.Cmd):
         self.set_lines(lines)
 
     def set_lines(self, lines):
-        self.lines = [f for f in filter(None, [l.replace("\n", "").replace(" ", "").replace("\s", "") for l in lines])]
+        self.lines = [f for f in filter(None, [l.replace("\n", "").replace(" ", "").replace(r"\s", "") for l in lines])]
 
     @staticmethod
     def do_h(line):
@@ -85,7 +85,7 @@ class ESPrompt(cmd.Cmd):
     # Add functions
 
     def do_add_rule(self, rule):
-        if rule is None or rule.__len__() is 0:
+        if rule is None or rule.__len__() == 0:
             print("<rule> argument required")
             return
 
@@ -98,7 +98,7 @@ class ESPrompt(cmd.Cmd):
             self.lines.pop(0)
 
     def do_add_fact(self, fact):
-        if fact is None or fact.__len__() is 0:
+        if fact is None or fact.__len__() == 0:
             print("<fact> argument required")
             return
 
@@ -119,7 +119,7 @@ class ESPrompt(cmd.Cmd):
         print('add_fact <X> - With X being a single uppercase letter')
 
     def do_add_query(self, query):
-        if query is None or query.__len__() is 0:
+        if query is None or query.__len__() == 0:
             print("<query> argument required")
             return
 
@@ -142,7 +142,7 @@ class ESPrompt(cmd.Cmd):
     # Delete functions
 
     def do_del_rule(self, rule_id):
-        if rule_id is None or rule_id.__len__() is 0:
+        if rule_id is None or rule_id.__len__() == 0:
             print("<rule_id> argument required")
             return
         try:

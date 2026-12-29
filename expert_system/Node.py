@@ -74,14 +74,14 @@ class Node:
         logger.info(f"{self} will resolve from parents {self.operand_parents}")
         self.solve_grouped_nodes(self.operand_parents, True)
 
-        ret = fixed_ret if fixed_ret.__len__() is not 0 else unfixed_ret
-        if ret.__len__() is not 0:
+        ret = fixed_ret if fixed_ret.__len__() != 0 else unfixed_ret
+        if ret.__len__() != 0:
             if True in ret:
                 state = True
             else:
                 state = False
 
-        is_fixed = True if fixed_ret.__len__() is not 0 else False
+        is_fixed = True if fixed_ret.__len__() != 0 else False
 
         need_reverse = True
         if state is None:

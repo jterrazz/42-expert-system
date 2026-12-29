@@ -13,7 +13,7 @@ class ImplicationType(Enum):
 class NPIParser:
     @staticmethod
     def infix_to_postfix(formula):
-        if formula.__len__() is 0:
+        if formula.__len__() == 0:
             raise BaseException("No rules to be parsed")
 
         stack = [] # only pop when the coming op has priority

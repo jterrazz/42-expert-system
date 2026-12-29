@@ -38,14 +38,13 @@ A + B <=> !C # A and B if and only if not C
 
 ### Requirements
 
-The project uses `python3.7` and requires to install `graphviz` (for macs, do `brew install graphviz`).
+Use Python 3.10 or later for the pinned dependencies. Older Python environments
+can install compatible releases. Install Graphviz for graph output (`brew install graphviz` on macOS).
 
-We recommand you to use `virtualenv` to create an independant environment for the project.
+Create a virtual environment in the project directory.
 
 ```bash
-pip3 install virtualenv
-cd project-path/
-virtualenv venv
+python3 -m venv venv
 source venv/bin/activate
 ```
 

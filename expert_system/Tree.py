@@ -145,7 +145,7 @@ class NPITree(Tree):
         Rules are formatted using the NPI notation.
         """
 
-        if self.atoms.__len__() is 0:
+        if self.atoms.__len__() == 0:
             raise BaseException("The tree is empty")
 
         for rule in rules:

@@ -16,4 +16,4 @@ class Cmd:
     else:
         parser.add_argument("input", nargs='?', help="The file containing rules, facts and queries")
 
-    args = parser.parse_args()
+    args = parser.parse_args([] if hasattr(sys, '_called_from_test') else None)

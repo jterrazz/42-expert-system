@@ -1,2 +1,4 @@
-anytree
-pytest
+anytree==2.13.0; python_version >= "3.10"
+anytree<3; python_version < "3.10"
+pytest==9.2.0; python_version >= "3.10"
+pytest<9; python_version < "3.10"

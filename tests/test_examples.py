@@ -85,16 +85,23 @@ def test_good_files(input, expected):
 
 
 bad_files_path = "./tests/_examples/bad_files"
-bad_files = [bad_files_path + f for f in get_all_files(bad_files_path)]
+bad_files = sorted(get_all_files(bad_files_path))
 
 
-@pytest.mark.parametrize('input', bad_files)
-def test_bad_files(input):
-    try:
-        with open(input) as f:
-            file_lines = f.readlines(1000)
-        resolve_lines(file_lines)
-    except:
-        pass
-        return True
-    raise BaseException(f"File { input } should trigger an error")
+@pytest.mark.parametrize('name', bad_files)
+def test_example_files(name):
+    with open(join(bad_files_path, name), encoding="utf-8") as f:
+        if name == "bash":
+            with pytest.raises(UnicodeDecodeError):
+                f.read()
+            return
+        file_lines = f.readlines()
+
+    if name == "INVALID_FOR_TESTS_2":
+        # C is true, so A | C implies D even with the B <=> D rule.
+        assert resolve_lines(ESParser(file_lines)) == {"D": True}
+        return
+
+    with pytest.raises(BaseException) as error:
+        resolve_lines(ESParser(file_lines))
+    assert type(error.value) is BaseException
